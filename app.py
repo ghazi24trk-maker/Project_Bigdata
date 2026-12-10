@@ -1,4 +1,5 @@
 import json
+import base64
 from pathlib import Path
 
 import pandas as pd
@@ -27,6 +28,13 @@ if not CSS_PATH.exists():
     st.stop()
 
 css = CSS_PATH.read_text(encoding="utf-8")
+
+LOGO_PATH = Path("assets/pikachu-logo.webp")
+if not LOGO_PATH.exists():
+    st.error("Logo Pikachu tidak ditemukan. Pastikan file berada di assets/pikachu-logo.webp.")
+    st.stop()
+
+logo_base64 = base64.b64encode(LOGO_PATH.read_bytes()).decode("utf-8")
 
 # CSS untuk halaman utama Streamlit
 st.markdown(
@@ -200,25 +208,10 @@ data_json = json.dumps(
 # =========================================================
 
 st.markdown(
-    """
+    f"""
     <div class="hero">
-        <div class="hero-mascot" aria-label="Maskot Pikachu">
-            <svg viewBox="0 0 150 145" role="img" aria-label="Ilustrasi maskot Pikachu">
-                <path d="M43 48 L25 5 Q22 -1 31 3 L65 29 Z" fill="#ffe600" stroke="#b88b00" stroke-width="3"/>
-                <path d="M107 48 L125 5 Q128 -1 119 3 L85 29 Z" fill="#ffe600" stroke="#b88b00" stroke-width="3"/>
-                <path d="M24 7 L31 3 L39 22 L30 25 Z M126 7 L119 3 L111 22 L120 25 Z" fill="#24200b"/>
-                <ellipse cx="75" cy="82" rx="54" ry="49" fill="#ffe600" stroke="#b88b00" stroke-width="3"/>
-                <ellipse cx="47" cy="88" rx="12" ry="10" fill="#ff5148"/>
-                <ellipse cx="103" cy="88" rx="12" ry="10" fill="#ff5148"/>
-                <ellipse cx="59" cy="69" rx="5" ry="8" fill="#211d0b"/>
-                <ellipse cx="91" cy="69" rx="5" ry="8" fill="#211d0b"/>
-                <circle cx="60" cy="66" r="2" fill="#fff8d6"/>
-                <circle cx="92" cy="66" r="2" fill="#fff8d6"/>
-                <path d="M71 82 Q75 78 79 82 Q75 88 71 82" fill="#35290a"/>
-                <path d="M64 99 Q75 108 86 99" fill="none" stroke="#6d4b00" stroke-width="3" stroke-linecap="round"/>
-                <path d="M15 113 L4 126 L22 124 L28 140 L40 121" fill="#ffe600" stroke="#b88b00" stroke-width="2"/>
-                <path d="M135 113 L146 126 L128 124 L122 140 L110 121" fill="#ffe600" stroke="#b88b00" stroke-width="2"/>
-            </svg>
+        <div class="hero-mascot" aria-label="Logo Pikachu">
+            <img src="data:image/webp;base64,{logo_base64}" alt="Logo Pikachu" />
             <span class="mascot-spark">⚡</span>
         </div>
         <div class="hero-copy">

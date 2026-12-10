@@ -67,15 +67,22 @@ h2, h3 { letter-spacing: -.4px; }
 }
 .hero-mascot {
     position: relative;
-    flex: 0 0 130px;
-    width: 130px;
-    filter: drop-shadow(0 0 16px rgba(255,230,0,.28));
+    flex: 0 0 150px;
+    width: 150px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 0 22px rgba(255,230,0,.20);
     z-index: 1;
 }
-.hero-mascot svg { width: 100%; display: block; }
+.hero-mascot img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .mascot-spark {
     position: absolute;
-    right: -2px; top: 0;
+    right: -2px; top: -8px;
     color: var(--yellow);
     font-size: 28px;
     text-shadow: 0 0 16px var(--yellow);
@@ -168,9 +175,9 @@ tbody tr:hover { background: #332b08; }
 @media (max-width: 850px) {
     .chart-grid { grid-template-columns: 1fr; }
     .hero { padding: 22px; gap: 14px; }
-    .hero-mascot { flex-basis: 92px; width: 92px; }
+    .hero-mascot { flex-basis: 112px; width: 112px; height: 100px; }
 }
 @media (max-width: 520px) {
     .hero { align-items: flex-start; flex-direction: column; }
-    .hero-mascot { width: 82px; flex-basis: auto; }
+    .hero-mascot { width: 100px; height: 88px; flex-basis: auto; }
 }
